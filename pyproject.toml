@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "combined_dla"
+version = "0.1.0"
+description = "Combine DESI CNN/GP/DLA-toolkit DLA catalogs and plot CDDF / dN/dX"
+readme = "combined_dla/README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+# scipy is intentionally NOT a runtime dep: the ΔX path-length math is a
+# self-contained port (combined_dla/analysis/pathlength.py). scipy is only used
+# by the test suite to independently cross-check that port, so it lives in the
+# [test] extra below.
+dependencies = ["numpy", "astropy", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest", "scipy"]
+
+[project.scripts]
+combined-dla = "combined_dla.cli:main"
+
+[tool.setuptools]
+packages = ["combined_dla", "combined_dla.analysis"]

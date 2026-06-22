@@ -1,3 +1,17 @@
+data/*
+
+# generated catalogs + figures scratch (large FITS, regenerable)
+outputs/
+
+# shipped reference FITS outputs (~300 MB each, exceed GitHub's 100 MB limit;
+# they are schema references only — see reference_paul_match/README.md)
+reference_paul_match/*.fits
+
+# Analysis write-ups, figures, and working notes are kept LOCAL ONLY: they are
+# derived from embargoed DESI data, so they must never enter git history.
+docs/
+HANDOFF.md
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
